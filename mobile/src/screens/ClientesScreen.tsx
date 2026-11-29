@@ -2,7 +2,7 @@ import { Botao, Tela } from '../components';
 import type { PropsAba } from '../navigation/tipos';
 import { EmConstrucao } from './EmConstrucao';
 
-// Parte 5: lista de clientes com busca (GET /api/clientes?busca=).
+// Parte 5: lista de clientes com busca por nome (listarClientes({ nome }) -> GET /api/clientes?nome=).
 export function ClientesScreen({ navigation }: PropsAba<'Clientes'>) {
   return (
     <Tela>
