@@ -6,13 +6,14 @@ export interface CampoInvalido {
   mensagem: string;
 }
 
-/** Pagina no formato do Spring (Page<T>). */
+/** Pagina no formato padrao da API do grupo (PaginaResponse). */
 export interface Pagina<T> {
-  content: T[];
-  totalElements: number;
-  totalPages: number;
-  number: number;
-  size: number;
+  conteudo: T[];
+  /** Comeca em 0. */
+  pagina: number;
+  tamanho: number;
+  totalElementos: number;
+  totalPaginas: number;
 }
 
 /** Erro padronizado: status HTTP, mensagem para o usuario e erros por campo. */

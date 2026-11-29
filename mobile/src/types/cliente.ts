@@ -1,40 +1,40 @@
-/** Formatos do modulo de clientes do backend (/api/clientes e /api/cep). */
-
-export interface Endereco {
-  cep: string | null;
-  logradouro: string | null;
-  numero: string | null;
-  complemento: string | null;
-  bairro: string | null;
-  cidade: string | null;
-  uf: string | null;
-}
+/** Formatos dos modulos de clientes (/api/clientes) e enderecos (/api/cep, /api/enderecos). */
 
 export interface Cliente {
   id: number;
   nome: string;
-  /** Somente digitos. */
-  cpf: string;
-  email: string | null;
+  email: string;
   telefone: string | null;
-  /** AAAA-MM-DD */
-  dataNascimento: string | null;
-  endereco: Endereco | null;
-  observacoes: string | null;
-  ativo: boolean;
+}
+
+/** Corpo do POST e do PUT de /api/clientes. */
+export interface ClienteDados {
+  nome: string;
+  email: string;
+  telefone?: string;
+}
+
+/** Endereco salvo de um cliente (GET/PUT /api/clientes/{id}/endereco). */
+export interface Endereco {
+  id: number;
+  clienteId: number;
+  clienteNome: string;
+  /** Somente digitos. */
+  cep: string;
+  logradouro: string | null;
+  numero: string | null;
+  complemento: string | null;
+  bairro: string | null;
+  cidade: string;
+  uf: string;
   criadoEm: string;
   atualizadoEm: string;
 }
 
-/** Corpo do POST e do PUT. CPF, CEP e telefone podem ir com mascara. */
-export interface ClienteDados {
-  nome: string;
-  cpf: string;
-  email?: string;
-  telefone?: string;
-  /** AAAA-MM-DD */
-  dataNascimento?: string;
-  cep?: string;
+/** Corpo do PUT. O backend completa rua, bairro, cidade e UF pelo CEP. */
+export interface EnderecoDados {
+  /** Com ou sem traco. */
+  cep: string;
   numero?: string;
   complemento?: string;
   /** So usados se o ViaCEP estiver fora do ar. */
@@ -42,7 +42,6 @@ export interface ClienteDados {
   bairro?: string;
   cidade?: string;
   uf?: string;
-  observacoes?: string;
 }
 
 /** Resposta do GET /api/cep/{cep}. */
@@ -53,4 +52,11 @@ export interface EnderecoCep {
   bairro: string | null;
   cidade: string;
   uf: string;
+}
+
+/** Item do GET /api/enderecos/cidades. */
+export interface ClientesPorCidade {
+  cidade: string;
+  uf: string;
+  total: number;
 }

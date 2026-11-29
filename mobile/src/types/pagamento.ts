@@ -14,6 +14,8 @@ export const ROTULO_FORMA: Record<FormaPagamento, string> = {
 export interface Pagamento {
   id: number;
   agendamentoId: number;
+    clienteId: number;
+  clienteNome: string;
   valor: number;
   forma: FormaPagamento;
   status: StatusPagamento;
